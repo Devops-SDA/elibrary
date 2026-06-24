@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nipuna Technologies B.Tech College E-Library</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f6f9;
+}
+
+header{
+    background:#003366;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+h2{
+    color:#003366;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+}
+
+.branch-container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+    margin-top:30px;
+}
+
+.branch-card{
+    width:200px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 0 10px lightgray;
+    text-align:center;
+    padding:30px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.branch-card:hover{
+    background:#003366;
+    color:white;
+    transform:scale(1.05);
+}
+
+.library-page{
+    display:none;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+th{
+    background:#003366;
+    color:white;
+}
+
+th,td{
+    padding:12px;
+    border:1px solid lightgray;
+    text-align:center;
+}
+
+button{
+    border:none;
+    padding:8px 15px;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.read-btn{
+    background:green;
+}
+
+.download-btn{
+    background:#ff6600;
+}
+
+.back-btn{
+    background:red;
+    margin-bottom:20px;
+}
+
+footer{
+    margin-top:30px;
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Nipuna Technologies B.Tech College</h1>
+<h2>E-Library Portal</h2>
+</header>
+
+<!-- HOME PAGE -->
+<div class="container" id="homePage">
+
+<h2>Select Branch</h2>
+
+<div class="branch-container">
+
+<div class="branch-card" onclick="showLibrary('IT')">
+<h2>IT</h2>
+Information Technology
+</div>
+
+<div class="branch-card" onclick="showLibrary('CSE')">
+<h2>CSE</h2>
+Computer Science Engineering
+</div>
+
+<div class="branch-card" onclick="showLibrary('ECE')">
+<h2>ECE</h2>
+Electronics & Communication
+</div>
+
+<div class="branch-card" onclick="showLibrary('ME')">
+<h2>ME</h2>
+Mechanical Engineering
+</div>
+
+</div>
+</div>
+
+<!-- LIBRARY PAGE -->
+<div class="container library-page" id="libraryPage">
+
+<button class="back-btn" onclick="goHome()">← Back</button>
+
+<h2 id="branchTitle"></h2>
+
+<table>
+<thead>
+<tr>
+<th>S.No</th>
+<th>Book Name</th>
+<th>Author</th>
+<th>Read</th>
+<th>Download</th>
+</tr>
+</thead>
+
+<tbody id="bookList">
+</tbody>
+
+</table>
+
+</div>
+
+<footer>
+© 2026 Nipuna Technologies B.Tech College E-Library
+</footer>
+
+
+<script>
+
+const books={
+
+IT:[
+{
+name:"Computer Networks",
+author:"Andrew S. Tanenbaum",
+file:"ebooks/computer_networks.pdf"
+},
+{
+name:"Operating Systems",
+author:"Galvin",
+file:"ebooks/os.pdf"
+},
+{
+name:"DBMS",
+author:"Korth",
+file:"ebooks/dbms.pdf"
+}
+],
+
+CSE:[
+{
+name:"Data Structures",
+author:"Schaum",
+file:"ebooks/ds.pdf"
+},
+{
+name:"Java Programming",
+author:"Herbert Schildt",
+file:"ebooks/java.pdf"
+},
+{
+name:"Python Programming",
+author:"Mark Lutz",
+file:"ebooks/python.pdf"
+}
+],
+
+ECE:[
+{
+name:"Digital Electronics",
+author:"Morris Mano",
+file:"ebooks/digital.pdf"
+},
+{
+name:"Microprocessors",
+author:"Ramesh Gaonkar",
+file:"ebooks/microprocessor.pdf"
+}
+],
+
+ME:[
+{
+name:"Thermodynamics",
+author:"P.K. Nag",
+file:"ebooks/thermo.pdf"
+},
+{
+name:"Fluid Mechanics",
+author:"R.K. Rajput",
+file:"ebooks/fluid.pdf"
+}
+]
+
+};
+
+
+function showLibrary(branch){
+
+document.getElementById("homePage").style.display="none";
+document.getElementById("libraryPage").style.display="block";
+document.getElementById("branchTitle").innerHTML=branch+" Branch Library";
+
+let rows="";
+
+books[branch].forEach((book,index)=>{
+
+rows+=`
+<tr>
+<td>${index+1}</td>
+<td>${book.name}</td>
+<td>${book.author}</td>
+
+<td>
+<button class="read-btn"
+onclick="window.open('${book.file}','_blank')">
+Read
+</button>
+</td>
+
+<td>
+<a href="${book.file}" download>
+<button class="download-btn">
+Download
+</button>
+</a>
+</td>
+
+</tr>
+`;
+
+});
+
+document.getElementById("bookList").innerHTML=rows;
+
+}
+
+
+function goHome(){
+
+document.getElementById("libraryPage").style.display="none";
+document.getElementById("homePage").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
